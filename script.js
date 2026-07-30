@@ -68,14 +68,52 @@ window.addEventListener("scroll", () => {
     progressBar.style.width = progress + "%";
 
 });
-// Cursor Glow
+/* ==========================
+   PREMIUM CURSOR
+========================== */
 
-const glow = document.querySelector(".cursor-glow");
+const cursor = document.querySelector(".cursor");
 
-document.addEventListener("mousemove", (e) => {
+let mouseX = 0;
+let mouseY = 0;
 
-    glow.style.left = e.clientX + "px";
-    glow.style.top = e.clientY + "px";
+let currentX = 0;
+let currentY = 0;
+
+document.addEventListener("mousemove",(e)=>{
+
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+});
+
+function animateCursor(){
+
+    currentX += (mouseX-currentX)*0.15;
+    currentY += (mouseY-currentY)*0.15;
+
+    cursor.style.left = currentX+"px";
+    cursor.style.top = currentY+"px";
+
+    requestAnimationFrame(animateCursor);
+
+}
+
+animateCursor();
+
+document.querySelectorAll("a,button,.service-card,.project-card,.skill-card").forEach(el=>{
+
+    el.addEventListener("mouseenter",()=>{
+
+        cursor.classList.add("hover");
+
+    });
+
+    el.addEventListener("mouseleave",()=>{
+
+        cursor.classList.remove("hover");
+
+    });
 
 });
 // Navbar Scroll Effect
